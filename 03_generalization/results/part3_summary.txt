@@ -1,0 +1,19 @@
+=== PART 3 SUMMARY ===
+Setup: CIFAR-10 45k/5k/10k, ~1.15M CNN, 15 epochs, batch 128, cosine, lr=0.001; WD chosen on validation in Part 2.
+Number of runs: 18 | test set evaluated once per run.
+Test error (%), mean ± std:
+         test_mean  test_std  val_mean  val_std  train_loss  n_seeds
+method                                                              
+Adam        10.878     0.339    10.516    0.094       0.165        5
+Adam+L2     10.036     0.159     9.680    0.320       0.138        5
+AdamW        9.206     0.266     8.952    0.355       0.130        5
+SGD         10.640     0.095    10.047    0.031       0.155        3
+MAIN: Adam+L2 − AdamW test error = +0.83 ± 0.22 percentage points (paired, 5 seeds; AdamW better: 5/5 seeds)
+MAIN: AdamW relative improvement = +8.3%  (paper Sec. 4.4: ~15%)
+MAIN: paired t-test p = 0.00108 (small n, descriptive) | difference larger than the seed std? YES
+Consistency with Part 2 (3 seeds, same setting): AdamW test 9.10 ± 0.19, Adam+L2 test 10.01 ± 0.31
+3b: at the same training loss (second half of training, common range) Adam+L2 − AdamW validation error = +0.39 ± 0.48 percentage points (5 seeds)
+3c: Adam − Adam+L2 = +0.84 ± 0.40 pp (5 seeds)  -> contribution of L2 to Adam
+3c: Adam − AdamW   = +1.67 ± 0.40 pp (5 seeds)  -> contribution of decoupled WD to Adam
+3c: AdamW − SGD    = -1.45 ± 0.45 pp (3 seeds)  (SGD NOT tuned: reference only)
+Mechanism: group5/group1 ratio  Adam+L2 = 4.24, AdamW = 0.96  (larger for Adam+L2: with L2, large-gradient weights shrink less)
